@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>containers_plus</ID>
+  <Name>Probably Containers+</Name>
+  <Author>DrJosephJorgen</Author>
+  <ModVersion>1.0c</ModVersion>
+  <Description>Additional container features.
+  - Pill Bottle: (1x9) Stores Pills and Tablets
+  - Big Pill Bottle: (4x9) Stores Pills and Tablets
+  - Smuggler's Book: (3x4) Can be placed in Dossier
+  - Vial Rack: (5x3) Stores Dream Dust and Nightmare Dust</Description>
+  <GameVersions>
+    <Version>0.46</Version>
+  </GameVersions>
+  <Prerequisites>
+    <Mod>probably_helpful</Mod>
+  </Prerequisites>
+  <Assemblies>
+    <Assembly>ProbablyContainers.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>

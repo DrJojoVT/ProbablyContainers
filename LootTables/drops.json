@@ -1,0 +1,34 @@
+{
+  "patches": [
+    {
+      "table": "medicalTable",
+      "add": [
+        { "id": "containers_plus.vial_rack", "weight": 10 },
+        { "id": "containers_plus.pill_bottle", "weight": 30 },
+        { "id": "containers_plus.big_pill_bottle", "weight": 10 }
+      ]
+    },
+    {
+      "table": "dumpingGroundMedical",
+      "add": [
+        { "id": "containers_plus.vial_rack", "weight": 10 },
+        { "id": "containers_plus.pill_bottle", "weight": 30 },
+        { "id": "containers_plus.big_pill_bottle", "weight": 10 }
+      ]
+    },
+    {
+      "table": "junkTable",
+      "add": [
+        { "id": "containers_plus.pill_bottle", "weight": 30 },
+        { "id": "containers_plus.big_pill_bottle", "weight": 10 },
+        { "id": "containers_plus.pilk_crate", "weight": 20 }
+      ]
+    },
+    {
+      "table": "packedFoodTable",
+      "add": [
+        { "id": "containers_plus.pilk_crate", "weight": 20 }
+      ]
+    }
+  ]
+}

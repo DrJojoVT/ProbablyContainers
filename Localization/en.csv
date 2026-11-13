@@ -1,0 +1,14 @@
+containers_plus.pill_bottle_name,Pill Bottle
+containers_plus.pill_bottle_description,Can be used to store loose pills.
+containers_plus.big_pill_bottle_name,Big Pill Bottle
+containers_plus.big_pill_bottle_description,Can be used to store loose pills.
+containers_plus.smugglers_book_name,Smuggler's Book
+containers_plus.smugglers_book_description,Nothing suspicious about an old book.
+containers_plus.vial_rack_name,Vial Rack
+containers_plus.vial_rack_description,A rack for storing vials of varius chemicals
+containers_plus.pilk_crate_name,Pilk Crate
+containers_plus.pilk_crate_description,"The Commissary don't often throw out their storage crates, but they can be a great convience if you find them.
+Stores cartons of Pilk, Puice, and Peat. Can stack two on top of each other."
+containers_plus.pilk_crate_stacked_name,Pilk Crate (Stacked)
+containers_plus.pilk_crate_stacked_description,"The Commissary don't often throw out their storage crates, but they can be a great convience if you find them.
+Stores cartons of Pilk, Puice, and Peat. Can be activated to separate."

@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>ProbablyContainersPlus</RootNamespace>
+    <!-- This is the Linux Path. Update if Windows User -->
+    <GameDir>$(HOME)/.local/share/Steam/steamapps/common/Probably Stolen/</GameDir>
+    <ManagedDir>$(GameDir)/Probably Stolen_Data/Managed</ManagedDir>
+    <ModDir>$(GameDir)/Mods/$(RootNamespace)/</ModDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ProbablyHelpful/ProbablyHelpful.csproj">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <Private>false</Private>
+    </ProjectReference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(ManagedDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(ManagedDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(ManagedDir)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ProbablyHelpful">
+      <HintPath>$(GameDir)/Mods/ProbablyHelpful/ProbablyHelpful.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModDir)" />
+    <Copy SourceFiles="@(ReferenceCopyLocalPaths)" Condition="'%(Filename)' == '$(RootNamespace)'"
+          DestinationFolder="$(ModDir)" />
+    <Copy SourceFiles="$(ProjectDir)manifest.xml" DestinationFolder="$(ModDir)" />
+    <Copy SourceFiles="$(ProjectDir)preview.png" DestinationFolder="$(ModDir)" Condition="Exists('$(ProjectDir)preview.png')" />
+    <ItemGroup>
+      <ModTextures Include="$(ProjectDir)Textures/**/*" />
+      <ModLoot Include="$(ProjectDir)LootTables/**/*" />
+      <ModBooks Include="$(ProjectDir)Books/**/*" />
+      <ModLocalization Include="$(ProjectDir)Localization/**/*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModTextures)"
+          DestinationFiles="@(ModTextures->'$(ModDir)Textures/%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(ModLoot)"
+          DestinationFiles="@(ModLoot->'$(ModDir)LootTables/%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(ModBooks)"
+          DestinationFiles="@(ModBooks->'$(ModDir)Books/%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(ModLocalization)"
+          DestinationFiles="@(ModLocalization->'$(ModDir)Localization/%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+
+</Project>
