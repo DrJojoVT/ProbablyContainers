@@ -15,12 +15,13 @@ class VialRack : ProbablyHelpfulItem, IProbablyHelpfulContainer
         SetLocalizedNameAndDescription();
         SetValue(30);
         Tag.AddMedical(); // Allow in Chemist Storage Bay
+        SetSolidShape(3, 2);
     }
 
     public void CustomizeContainer(GameItem item)
     {
         GameInventory inventory = this.CreateContainer(item, 5, 3);
-        this.StorableInBackpack(item);
+        this.SetAsPrecontainer(item);
         this.ContainerAllowedItems(Vials);
         this.ContainerOpenSound(item, "plastic_vial_open");
         this.ContainerCloseSound(item, "plastic_vial_close");

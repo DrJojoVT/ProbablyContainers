@@ -15,8 +15,7 @@ class SmugglersBook : ProbablyHelpfulItem, IProbablyHelpfulContainer
 
     public void CustomizeContainer(GameItem item)
     {
-        GameInventory inventory = this.CreateContainer(item, 3, 4);
-        this.StorableInBackpack(item);
+        GameInventory inventory = this.CreateContainer(item, 3, 4, true);
         this.ContainerOpenSound(item, "book_drag");
         this.ContainerCloseSound(item, "book_drop");
     }

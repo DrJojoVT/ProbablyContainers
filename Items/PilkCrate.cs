@@ -14,21 +14,22 @@ class PilkCrate : ProbablyHelpfulItem, IProbablyHelpfulContainer
     {
         SetLocalizedNameAndDescription();
         SetValue(5);
-        Tag.AddDocument();
-        Tag.HiddenToInspection();
         SetSolidShape(3, 3);
-        // Stack Boxes
+        Tag.AddBrevage();
         SetItemActivateOnTarget(ProbablyContainersPlus.MOD_ID + ".pilk_crate", IsEnoughRoomToStackPilkCrate, StackPilkCrate);
+
     }
 
     public void CustomizeContainer(GameItem item)
     {
-        GameInventory inventory = this.CreateContainer(item, 6, 6);
-        this.StorableInBackpack(item);
+        GameInventory inventory = this.CreateContainer(item, 6, 6, allowAllItems: false, containerTags: false);
+        this.SetAsPrecontainer(item);
         this.ContainerOpenSound(item, AudioHelper.OPEN_MACHINE_LIGHT);
         this.ContainerCloseSound(item, AudioHelper.CLOSE_MACHINE_LIGHT);
         this.ContainerAllowedItems(ProcessedFoods);
         this.ModifySpriteFromInventory(item, BuildPilkSprites);
+
+        ProbablyHelpfulHelper.LogItem(ProbablyContainersPlus.Logger, item);
     }
     
     private static List<ItemSpriteModifier> BuildPilkSprites(GameInventory inventory)

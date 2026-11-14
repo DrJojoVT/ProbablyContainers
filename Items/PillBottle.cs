@@ -27,7 +27,7 @@ class PillBottle : ProbablyHelpfulItem, IProbablyHelpfulContainer
     public void CustomizeContainer(GameItem item)
     {
         GameInventory inventory = this.CreateContainer(item, 1, 9);
-        this.StorableInBackpack(item);
+        this.SetAsPrecontainer(item);
         this.ContainerAllowedItems(PillsAndTablets);
         this.ContainerOpenSound(item, "plastic_vial_open");
         this.ContainerCloseSound(item, "plastic_vial_close");

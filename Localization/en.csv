@@ -12,3 +12,6 @@ Stores cartons of Pilk, Puice, and Peat. Can stack two on top of each other."
 containers_plus.pilk_crate_stacked_name,Pilk Crate (Stacked)
 containers_plus.pilk_crate_stacked_description,"The Commissary don't often throw out their storage crates, but they can be a great convience if you find them.
 Stores cartons of Pilk, Puice, and Peat. Can be activated to separate."
+containers_plus.wallet_name,Wallet
+containers_plus.wallet_description,"Sometimes the personal belongings of one who has dissappeared will show up in random places.
+Can store Key Cards, Food Stamps, and Lottery Tickets."

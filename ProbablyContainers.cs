@@ -4,7 +4,7 @@ using ProbablyHelpful;
 
 namespace ProbablyContainers
 {
-    public partial class ProbablyContainersPlus : IMod
+    public class ProbablyContainersPlus : IMod
     {
         public static string MOD_ID = "containers_plus";
         public static ModLog Logger { get; private set; }
@@ -25,7 +25,8 @@ namespace ProbablyContainers
                     new VialRack(),
                     new SmugglersBook(),
                     new PilkCrate(),
-                    new StackedPilkCrate()
+                    new StackedPilkCrate(),
+                    new Wallet()
                 );
         }
         public void OnEnable()
