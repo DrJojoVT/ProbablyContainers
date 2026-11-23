@@ -8,7 +8,6 @@ namespace ProbablyContainers
     {
         public static string MOD_ID = "containers_plus";
         public static ModLog Logger { get; private set; }
-        public ItemCollection Items;
         public void Init(ModManifest manifest)
         {
             Logger = new ModLog(manifest);
@@ -18,8 +17,7 @@ namespace ProbablyContainers
 
         public void InitItems()
         {
-            Items = new ItemCollection(MOD_ID)
-                .AddItems(
+            ItemCollection.AddItems(
                     new PillBottle(),
                     new BigPillBottle(),
                     new VialRack(),
@@ -40,7 +38,11 @@ namespace ProbablyContainers
 
         public void RegisterItems(ModItemDirectory directory)
         {
-            Items.RegisterItems(directory);
+            ItemCollection.RegisterItems(directory, MOD_ID);
+            ItemCollection.RegisterOnDirectSell(PilkCrate.DirectSell);
+            ItemCollection.RegisterOnDirectSell(PillBottle.DirectSell);
+            ItemCollection.RegisterOnDirectSell(VialRack.DirectSell);
+            ItemCollection.RegisterOnDirectSell(Wallet.DirectSell);
         }
     }
 }

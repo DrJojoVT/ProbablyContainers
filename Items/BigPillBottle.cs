@@ -2,22 +2,29 @@ using System.Collections.Generic;
 using ProbablyContainers;
 using ProbablyHelpful;
 
-class BigPillBottle : ProbablyHelpfulItem, IProbablyHelpfulContainer
+namespace ProbablyContainers
 {
 
-    public BigPillBottle() : base(ProbablyContainersPlus.MOD_ID, "big_pill_bottle")
+    class BigPillBottle : ProbablyHelpfulItem, IProbablyHelpfulContainer
     {
-        SetLocalizedNameAndDescription();
-        SetValue(30);
-        Tag.AddMedical(); // Allow in Chemist Storage Bay
-    }
+        public override string ModId => ProbablyContainersPlus.MOD_ID;
+        public override string ItemId => ModId + ".big_pill_bottle";
 
-    public void CustomizeContainer(GameItem item)
-    {
-        GameInventory inventory = this.CreateContainer(item, 4, 9);
-        this.SetAsPrecontainer(item);
-        this.ContainerAllowedItems(PillBottle.PillsAndTablets);
-        this.ContainerOpenSound(item, "plastic_vial_open");
-        this.ContainerCloseSound(item, "plastic_vial_close");
+        public override void Customize()
+        {
+            SetLocalizedNameAndDescription();
+            SetValue(30);
+            Tag.AddMedical(); // Allow in Chemist Storage Bay
+        }
+
+        public void CustomizeContainer()
+        {
+            IProbablyHelpfulContainer containerItem = this;
+            containerItem.CreateContainer(4, 9);
+            containerItem.SetAsPrecontainer();
+            containerItem.ContainerAllowedItems(PillBottle.PillsAndTablets);
+            containerItem.ContainerOpenSound("plastic_vial_open");
+            containerItem.ContainerCloseSound("plastic_vial_close");
+        }
     }
 }

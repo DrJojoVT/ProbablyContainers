@@ -3,22 +3,27 @@ using ProbablyContainers;
 using ProbablyHelpful;
 using UnityEngine;
 
-class SmugglersBook : ProbablyHelpfulItem, IProbablyHelpfulContainer
+namespace ProbablyContainers
 {
-    public SmugglersBook() : base(ProbablyContainersPlus.MOD_ID, "smugglers_book")
+    class SmugglersBook : ProbablyHelpfulItem, IProbablyHelpfulContainer
     {
-        SetLocalizedNameAndDescription();
-        SetValue(150);
-        Tag.AddDocument();
-        Tag.HiddenToInspection();
-    }
+        public override string ModId => ProbablyContainersPlus.MOD_ID;
+        public override string ItemId => ModId + ".smugglers_book";
 
-    public void CustomizeContainer(GameItem item)
-    {
-        GameInventory inventory = this.CreateContainer(item, 3, 4, true);
-        this.ContainerOpenSound(item, "book_drag");
-        this.ContainerCloseSound(item, "book_drop");
-    }
+        public override void Customize()
+        {
+            SetLocalizedNameAndDescription();
+            SetValue(150);
+            Tag.AddDocument();
+            Tag.HiddenToInspection();
+        }
 
-    
+        public void CustomizeContainer()
+        {
+            IProbablyHelpfulContainer containerItem = this;
+            GameInventory inventory = containerItem.CreateContainer(3, 4, true);
+            containerItem.ContainerOpenSound("book_drag");
+            containerItem.ContainerCloseSound("book_drop");
+        }
+    }
 }
