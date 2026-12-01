@@ -10,7 +10,7 @@ namespace ProbablyContainers
     class PillBottle : ProbablyHelpfulItem, IProbablyHelpfulContainer
     {
         public override string ModId => ProbablyContainersPlus.MOD_ID;
-        public override string ItemId => ModId + ".pill_bottle";
+        public override string ItemIdBase => "pill_bottle";
         public static string[] PillsAndTablets =
             [
                 "fanta_pill",
@@ -26,7 +26,8 @@ namespace ProbablyContainers
 
         public override void Customize()
         {
-            SetLocalizedNameAndDescription();
+            SetNameLocalized();
+            SetDescriptionLocalized();
             SetValue(10);
             Tag.AddMedical(); // Allow in Chemist Storage Bay
         }

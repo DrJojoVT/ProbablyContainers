@@ -1,14 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Manifest>
   <ID>containers_plus</ID>
-  <Name>Probably Containers+</Name>
+  <Name>Dr Jojo's Containers</Name>
   <Author>DrJosephJorgen</Author>
-  <ModVersion>1.0c</ModVersion>
+  <ModVersion>1.0d</ModVersion>
   <Description>Additional container features.
   - Pill Bottle: (1x9) Stores Pills and Tablets
   - Big Pill Bottle: (4x9) Stores Pills and Tablets
   - Smuggler's Book: (3x4) Can be placed in Dossier
-  - Vial Rack: (5x3) Stores Dream Dust and Nightmare Dust</Description>
+  - Vial Rack: (5x3) Stores Dream Dust and Nightmare Dust
+  - Wallet: (6x2 and 6x4) Stores Lottery Tickets and Access Cards
+  - Pilk Crate: (6x6) Stored Pilk, Puice, and Peat. Can be stacked.
+  </Description>
   <GameVersions>
     <Version>0.46</Version>
   </GameVersions>

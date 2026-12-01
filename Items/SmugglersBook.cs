@@ -8,11 +8,12 @@ namespace ProbablyContainers
     class SmugglersBook : ProbablyHelpfulItem, IProbablyHelpfulContainer
     {
         public override string ModId => ProbablyContainersPlus.MOD_ID;
-        public override string ItemId => ModId + ".smugglers_book";
+        public override string ItemIdBase => "smugglers_book";
 
         public override void Customize()
         {
-            SetLocalizedNameAndDescription();
+            SetNameLocalized();
+            SetDescriptionLocalized();
             SetValue(150);
             Tag.AddDocument();
             Tag.HiddenToInspection();

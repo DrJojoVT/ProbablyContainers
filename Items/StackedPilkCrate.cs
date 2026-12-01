@@ -10,11 +10,12 @@ namespace ProbablyContainers
     class StackedPilkCrate : ProbablyHelpfulItem, IProbablyHelpfulContainer
     {
         public override string ModId => ProbablyContainersPlus.MOD_ID;
-        public override string ItemId => ModId + ".pilk_crate_stacked";
+        public override string ItemIdBase => "pilk_crate_stacked";
 
         public override void Customize()
         {
-            SetLocalizedNameAndDescription();
+            SetNameLocalized();
+            SetDescriptionLocalized();
             SetValue(5);
             SetSolidShape(3, 5);
             Tag.AddBrevage();

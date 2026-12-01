@@ -9,7 +9,7 @@ namespace ProbablyContainers
     class VialRack : ProbablyHelpfulItem, IProbablyHelpfulContainer
     {
         public override string ModId => ProbablyContainersPlus.MOD_ID;
-        public override string ItemId => ModId + ".vial_rack";
+        public override string ItemIdBase => "vial_rack";
         public static string[] Vials { get; } =
             [
                 "dream_dust",
@@ -18,7 +18,8 @@ namespace ProbablyContainers
 
         public override void Customize()
         {
-            SetLocalizedNameAndDescription();
+            SetNameLocalized();
+            SetDescriptionLocalized();
             SetValue(30);
             Tag.AddMedical(); // Allow in Chemist Storage Bay
             SetSolidShape(3, 2);

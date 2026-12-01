@@ -10,14 +10,15 @@ namespace ProbablyContainers
     class Wallet : ProbablyHelpfulItem, IProbablyHelpfulContainer
     {
         public override string ModId => ProbablyContainersPlus.MOD_ID;
-        public override string ItemId => ModId + ".wallet";
+        public override string ItemIdBase => "wallet";
         public static List<string> WalletIds1 = ["lottery_ticket", "lottery_ticket_old"];
         public static List<string> WalletIds2 = ["food_stamp"];
         public static List<string> WalletTags2 = [TypeHelper.ACCESS_CARD];
 
         public override void Customize()
         {
-            SetLocalizedNameAndDescription();
+            SetNameLocalized();
+            SetDescriptionLocalized();
             SetValue(40);
         }
 
@@ -25,7 +26,7 @@ namespace ProbablyContainers
         {
             IProbablyHelpfulContainer containerItem = this;
             var inventories = containerItem.CreateMultiContainerVertical(
-                (6, 2, null, WalletIds1),
+                (6, 2, [], WalletIds1),
                 (6, 4, WalletTags2, WalletIds2)
             );
             containerItem.SetAsPrecontainer();

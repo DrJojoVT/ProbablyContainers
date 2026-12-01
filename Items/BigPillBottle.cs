@@ -8,11 +8,12 @@ namespace ProbablyContainers
     class BigPillBottle : ProbablyHelpfulItem, IProbablyHelpfulContainer
     {
         public override string ModId => ProbablyContainersPlus.MOD_ID;
-        public override string ItemId => ModId + ".big_pill_bottle";
+        public override string ItemIdBase => "big_pill_bottle";
 
         public override void Customize()
         {
-            SetLocalizedNameAndDescription();
+            SetNameLocalized();
+            SetDescriptionLocalized();
             SetValue(30);
             Tag.AddMedical(); // Allow in Chemist Storage Bay
         }

@@ -11,14 +11,15 @@ namespace ProbablyContainers
     class PilkCrate : ProbablyHelpfulItem, IProbablyHelpfulContainer
     {
         public override string ModId => ProbablyContainersPlus.MOD_ID;
-        public override string ItemId => ModId + ".pilk_crate";
+        public override string ItemIdBase => "pilk_crate";
         public static string[] ProcessedFoods = [
             "processed_juice", "processed_milk", "processed_meat"
         ];
 
         public override void Customize()
         {
-            SetLocalizedNameAndDescription();
+            SetNameLocalized();
+            SetDescriptionLocalized();
             SetValue(5);
             SetSolidShape(3, 3);
             Tag.AddBrevage();
