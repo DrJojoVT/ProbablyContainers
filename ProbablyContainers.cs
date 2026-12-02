@@ -12,7 +12,7 @@ namespace ProbablyContainers
         public void Init(ModManifest manifest)
         {
             Logger = new ModLog(manifest);
-            Logger.Log("Mod: Loaded: Probably Containers+!");
+            Logger.Log($"{manifest.Name} v{manifest.ModVersion} loaded.");
             InitItems();
             InitConfig(manifest);
         }

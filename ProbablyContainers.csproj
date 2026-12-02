@@ -10,6 +10,7 @@
     <ModDir>$(GameDir)/Mods/$(RootNamespace)/</ModDir>
     <ReleaseDir>$(ProjectDir)bin/release/</ReleaseDir>
   </PropertyGroup>
+  
   <ItemGroup>
     <ProjectReference Include="../ProbablyHelpful/ProbablyHelpful.csproj">
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
